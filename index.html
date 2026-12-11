@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Potong — Editor Video</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b6cb0'/%3E%3Ctext x='16' y='22' font-size='18' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-BUVwgXbs.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BK5E3D-a.css">
+    <script type="module" crossorigin src="./assets/index-CPiKxVGO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CFX4JDJb.css">
   </head>
   <body class="editor">
     <div id="app">
@@ -23,8 +23,11 @@
           <div class="panel-title">Media</div>
           <button id="import-button" class="btn-secondary" type="button">+ Impor Video</button>
           <input id="file-input" type="file" accept="video/*" hidden />
+          <button id="import-audio-button" class="btn-secondary" type="button">+ Impor Musik</button>
+          <input id="audio-file-input" type="file" accept="audio/*" hidden />
+          <button id="add-text-button" class="btn-secondary" type="button">+ Tambah Teks</button>
           <ul id="media-list"></ul>
-          <p class="muted small">M0: hanya video H.264 (MP4). File tersimpan lokal di browser (OPFS).</p>
+          <p class="muted small">M1: video H.264 (MP4), musik MP3/WAV/M4A/OGG, dan teks. File tersimpan lokal di browser (OPFS).</p>
         </aside>
 
         <section id="preview-area" aria-label="Pratinjau">
@@ -36,10 +39,10 @@
           </div>
         </section>
 
-        <aside id="properties-panel" aria-label="Properti klip">
-          <div class="panel-title">Klip</div>
+        <aside id="properties-panel" aria-label="Properti">
+          <div class="panel-title">Properti</div>
           <div id="clip-properties">
-            <p class="muted">Klik sebuah klip di timeline untuk mengaturnya.</p>
+            <p class="muted">Klik klip, musik, atau teks di timeline untuk mengaturnya.</p>
           </div>
         </aside>
       </main>
@@ -48,7 +51,9 @@
         <div id="timeline-ruler"></div>
         <div id="timeline-scroll">
           <div id="timeline-tracks">
-            <div id="video-track" class="track-row"></div>
+            <div id="text-track" class="track-row text-row" data-label="Teks"></div>
+            <div id="video-track" class="track-row video-row" data-label="Video"></div>
+            <div id="audio-track" class="track-row audio-row" data-label="Musik"></div>
             <div id="playhead"></div>
           </div>
         </div>
